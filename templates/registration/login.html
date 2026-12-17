@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Sign in" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-sm-8 col-md-5 col-lg-4">
+  <h1 class="h4 mb-3">{% translate "Sign in" %}</h1>
+  <form method="post">{% csrf_token %}
+    {% if form.non_field_errors %}<div class="alert alert-danger">{% translate "Wrong username or password." %}</div>{% endif %}
+    <div class="mb-3"><label class="form-label" for="id_username">{% translate "Username" %}</label>
+      <input class="form-control" id="id_username" name="username" autocomplete="username" required autofocus></div>
+    <div class="mb-3"><label class="form-label" for="id_password">{% translate "Password" %}</label>
+      <input class="form-control" id="id_password" name="password" type="password" autocomplete="current-password" required></div>
+    <input type="hidden" name="next" value="{{ next }}">
+    <button class="btn btn-primary w-100">{% translate "Sign in" %}</button>
+  </form>
+</div></div>
+{% endblock %}

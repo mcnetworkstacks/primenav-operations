@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Two-step verification" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-sm-8 col-md-5 col-lg-4">
+  <h1 class="h4 mb-3">{% translate "Verification code" %}</h1>
+  <form method="post">{% csrf_token %}
+    {% include "core/_token_field.html" %}
+    <button class="btn btn-primary w-100">{% translate "Continue" %}</button>
+  </form>
+</div></div>
+{% endblock %}

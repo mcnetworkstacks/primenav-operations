@@ -1,0 +1,55 @@
+{% load static i18n %}<!DOCTYPE html>
+{% get_current_language as LANG %}
+<html lang="{{ LANG }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PrimeNav{% endblock %} · Operation Directory</title>
+  <link rel="stylesheet" href="{% static 'vendor/bootstrap.min.css' %}">
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<nav class="navbar navbar-expand-md navbar-dark bg-primary-subtle border-bottom mb-3" style="background:#0b3a5b">
+  <div class="container-fluid">
+    <a class="navbar-brand text-white" href="{% url 'home' %}">PrimeNav</a>
+    {% if user.is_authenticated %}
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'home' %}">{% translate "Home" %}</a></li>
+      {% if perms.core.view_audit_trail %}
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'audit_log' %}">{% translate "Audit log" %}</a></li>
+      {% endif %}
+      {% if user.is_staff %}
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'admin:index' %}">{% translate "Administration" %}</a></li>
+      {% endif %}
+    </ul>
+    {% endif %}
+    <div class="d-flex align-items-center gap-2">
+      <form action="{% url 'set_language' %}" method="post" class="d-flex">
+        {% csrf_token %}
+        <input name="next" type="hidden" value="{{ request.get_full_path }}">
+        <select name="language" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="{% translate 'Language' %}">
+          {% get_available_languages as LANGUAGES %}
+          {% for code, name in LANGUAGES %}
+          <option value="{{ code }}" {% if code == LANG %}selected{% endif %}>{{ name }}</option>
+          {% endfor %}
+        </select>
+      </form>
+      {% if user.is_authenticated %}
+      <span class="text-white small">{{ user.get_username }}</span>
+      <form action="{% url 'logout' %}" method="post">{% csrf_token %}
+        <button class="btn btn-sm btn-outline-light">{% translate "Sign out" %}</button>
+      </form>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+<main class="container-fluid">
+  {% for message in messages %}
+  <div class="alert alert-{{ message.tags|default:'info' }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<script src="{% static 'vendor/bootstrap.bundle.min.js' %}"></script>
+<script src="{% static 'vendor/htmx.min.js' %}"></script>
+</body>
+</html>

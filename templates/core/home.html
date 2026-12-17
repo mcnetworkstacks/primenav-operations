@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Home" %}{% endblock %}
+{% block content %}
+<h1 class="h4">{% translate "Operation Directory" %}</h1>
+<p class="text-muted">{% translate "Step 1: foundation. Company, vessel and voyage screens are added in Step 2." %}</p>
+<dl class="row">
+  <dt class="col-sm-3">{% translate "User" %}</dt><dd class="col-sm-9">{{ user.get_username }}</dd>
+  <dt class="col-sm-3">{% translate "Roles" %}</dt>
+  <dd class="col-sm-9">{% for r in user_roles %}<span class="badge text-bg-secondary me-1">{{ r }}</span>{% empty %}<span class="text-muted">{% translate "No role" %}</span>{% endfor %}</dd>
+</dl>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Audit log" %}{% endblock %}
+{% block content %}
+<h1 class="h4">{% translate "Audit log" %}</h1>
+<form class="row g-2 mb-3" method="get">
+  <div class="col-auto"><input class="form-control form-control-sm" name="entity" value="{{ entity }}" placeholder="{% translate 'Entity' %}"></div>
+  <div class="col-auto"><input class="form-control form-control-sm" name="actor" value="{{ actor }}" placeholder="{% translate 'User' %}"></div>
+  <div class="col-auto"><button class="btn btn-sm btn-outline-primary">{% translate "Filter" %}</button></div>
+</form>
+<table class="table table-sm table-striped align-middle">
+  <thead><tr><th>{% translate "Time (UTC)" %}</th><th>{% translate "User" %}</th><th>{% translate "Action" %}</th><th>{% translate "Entity" %}</th><th>ID</th><th>IP</th></tr></thead>
+  <tbody>
+  {% for row in page %}
+    <tr><td>{{ row.at|date:"Y-m-d H:i:s" }}</td><td>{{ row.actor_id|default:row.actor_type }}</td><td>{{ row.action }}</td><td>{{ row.entity }}</td><td>{{ row.entity_id }}</td><td>{{ row.ip|default:"" }}</td></tr>
+  {% empty %}
+    <tr><td colspan="6" class="text-muted">{% translate "No entries." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if page.has_other_pages %}
+<nav><ul class="pagination pagination-sm">
+  {% if page.has_previous %}<li class="page-item"><a class="page-link" href="?page={{ page.previous_page_number }}&entity={{ entity|urlencode }}&actor={{ actor|urlencode }}">‹</a></li>{% endif %}
+  <li class="page-item disabled"><span class="page-link">{{ page.number }} / {{ page.paginator.num_pages }}</span></li>
+  {% if page.has_next %}<li class="page-item"><a class="page-link" href="?page={{ page.next_page_number }}&entity={{ entity|urlencode }}&actor={{ actor|urlencode }}">›</a></li>{% endif %}
+</ul></nav>
+{% endif %}
+{% endblock %}

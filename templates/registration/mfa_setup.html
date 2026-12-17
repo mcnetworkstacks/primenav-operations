@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Two-step verification" %}{% endblock %}
+{% block content %}
+<div class="row justify-content-center"><div class="col-md-6 col-lg-5">
+  <h1 class="h4 mb-3">{% translate "Set up two-step verification" %}</h1>
+  <p>{% translate "Scan the QR code with an authenticator app (Microsoft Authenticator, Google Authenticator) and enter the 6-digit code." %}</p>
+  <img class="border p-2 mb-3 bg-white" width="220" height="220" alt="QR" src="data:image/svg+xml;base64,{{ qr_data }}">
+  <form method="post">{% csrf_token %}
+    {% include "core/_token_field.html" %}
+    <button class="btn btn-primary">{% translate "Confirm" %}</button>
+  </form>
+</div></div>
+{% endblock %}

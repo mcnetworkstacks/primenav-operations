@@ -1,0 +1,7 @@
+<div class="mb-3">
+  <label class="form-label" for="{{ form.token.id_for_label }}">{{ form.token.label }}</label>
+  <input class="form-control{% if form.token.errors %} is-invalid{% endif %}" id="{{ form.token.id_for_label }}" name="token"
+         autocomplete="one-time-code" inputmode="numeric" maxlength="6" autofocus required>
+  {% for e in form.token.errors %}<div class="invalid-feedback">{{ e }}</div>{% endfor %}
+</div>
+<input type="hidden" name="next" value="{{ request.GET.next }}">
