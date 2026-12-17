@@ -1,0 +1,15 @@
+# Normalise line endings. Shell scripts and container files must stay LF even on
+# Windows checkouts, otherwise /bin/sh fails on "\r" inside the container.
+* text=auto
+*.sh text eol=lf
+Dockerfile text eol=lf
+docker/Caddyfile text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+.env.example text eol=lf
+*.py text eol=lf
+*.po text eol=lf
+*.mo binary
+*.xlsx binary
+*.png binary
+*.ico binary

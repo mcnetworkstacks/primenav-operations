@@ -6,6 +6,8 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY --chown=app:app . .
+# Defensive: strip CR in case the build context came from a Windows checkout with CRLF.
+RUN sed -i 's/\r$//' docker/*.sh && chmod +x docker/*.sh
 # Build-time values only: collectstatic needs settings to load. Translations (.mo) are committed.
 RUN DJANGO_SECRET_KEY=build DATABASE_URL=sqlite:////tmp/build.db python manage.py collectstatic --noinput
 USER app
