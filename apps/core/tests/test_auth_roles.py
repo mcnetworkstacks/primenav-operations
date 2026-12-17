@@ -27,7 +27,23 @@ def test_roles_exist_with_expected_permissions():
     assert set(Group.objects.values_list("name", flat=True)) >= set(roles.ALL_ROLES)
     admin_perms = set(Group.objects.get(name=roles.ADMIN).permissions.values_list("codename", flat=True))
     assert "view_audit_trail" in admin_perms
-    assert not Group.objects.get(name=roles.ACCOUNTING).permissions.exists()
+    accounting = set(Group.objects.get(name=roles.ACCOUNTING).permissions.values_list("codename", flat=True))
+    assert "export_workbook" in accounting
+    assert not {p for p in accounting if p.startswith(("add_", "change_", "delete_"))}
+
+
+def test_every_configured_role_permission_exists():
+    from django.contrib.auth.models import Permission
+
+    for role, perms in roles.ROLE_PERMISSIONS.items():
+        for perm in perms:
+            app_label, codename = perm.split(".")
+            assert Permission.objects.filter(content_type__app_label=app_label, codename=codename).exists(), (
+                role,
+                perm,
+            )
+        group_count = Group.objects.get(name=role).permissions.count()
+        assert group_count == len(set(perms)), role
 
 
 def test_anonymous_redirected_to_login(client):
@@ -90,7 +106,8 @@ def test_language_switch(client):
     client.login(username="dana", password=PASSWORD)
     assert "Αρχική" in client.get("/").content.decode()
     client.post("/i18n/setlang/", {"language": "en", "next": "/"})
-    assert ">Home<" in client.get("/").content.decode()
+    page = client.get("/").content.decode()
+    assert '<html lang="en">' in page and "Home" in page
 
 
 def test_logout_requires_post(client):

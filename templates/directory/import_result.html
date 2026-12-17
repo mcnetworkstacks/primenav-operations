@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Import result" %}{% endblock %}
+{% block content %}
+<h1 class="h4">{% translate "Import result" %}: {{ batch.file_name }}</h1>
+<table class="table table-sm w-auto">
+  <tr><th>{% translate "Companies created" %}</th><td>{{ s.companies_created }}</td></tr>
+  <tr><th>{% translate "Vessels created" %}</th><td>{{ s.vessels_created }}</td></tr>
+  <tr><th>{% translate "Voyages created" %}</th><td>{{ s.voyages_created }}</td></tr>
+  <tr><th>{% translate "Open voyages now closed" %}</th><td>{{ s.voyages_closed }}</td></tr>
+  <tr><th>{% translate "Voyages already present" %}</th><td>{{ s.voyages_unchanged }}</td></tr>
+  <tr><th>{% translate "Notes created" %}</th><td>{{ s.notes_created }}</td></tr>
+</table>
+{% if s.conflicts %}<h2 class="h6">{% translate "Not changed (different from the application)" %}</h2>
+<ul>{% for c in s.conflicts %}<li>{{ c }}</li>{% endfor %}</ul>{% endif %}
+<a class="btn btn-primary" href="{% url 'directory:month_all' %}?month={{ batch.month|date:'Y-m' }}">{% translate "Open the month" %}</a>
+{% endblock %}

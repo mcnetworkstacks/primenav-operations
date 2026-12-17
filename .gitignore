@@ -1,4 +1,4 @@
-.venv/
+.venv
 __pycache__/
 *.pyc
 .env
@@ -8,3 +8,6 @@ staticfiles/
 .ruff_cache/
 *.sqlite3
 /tmp/
+
+# Database backups (docker/backup.sh)
+backups/

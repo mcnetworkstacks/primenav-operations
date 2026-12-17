@@ -1,0 +1,33 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Import preview" %}{% endblock %}
+{% block content %}
+<h1 class="h4">{% translate "Import preview" %}: {{ batch.file_name }} · {{ batch.month|date:"m/Y" }}</h1>
+{% if duplicate %}<div class="alert alert-warning">{% translate "This exact file was already imported" %} ({{ duplicate.applied_at|date:"d-m-Y H:i" }}). {% translate "Importing again will not create duplicates." %}</div>{% endif %}
+<div class="row g-2 mb-3">
+  <div class="col-auto"><div class="border rounded p-2 bg-white"><div class="small text-muted">{% translate "Company sheets" %}</div><div class="fs-5">{{ stats.sheets }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white"><div class="small text-muted">{% translate "Voyages" %}</div><div class="fs-5">{{ stats.voyages }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white"><div class="small text-muted">{% translate "Open voyages" %}</div><div class="fs-5">{{ stats.open }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white"><div class="small text-muted">{% translate "Vessel rows without voyage" %}</div><div class="fs-5">{{ stats.placeholders }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white"><div class="small text-muted">{% translate "Notes" %}</div><div class="fs-5">{{ stats.notes }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white text-danger"><div class="small">{% translate "Rows not imported" %}</div><div class="fs-5">{{ stats.errors }}</div></div></div>
+  <div class="col-auto"><div class="border rounded p-2 bg-white text-warning-emphasis"><div class="small">{% translate "Warnings" %}</div><div class="fs-5">{{ stats.warnings }}</div></div></div>
+</div>
+{% if batch.status == 'PREVIEW' %}
+<form method="post" action="{% url 'directory:import_apply' batch.pk %}" class="mb-4 d-flex gap-2">{% csrf_token %}
+  <button class="btn btn-primary" name="action" value="apply">{% translate "Import now" %}</button>
+  <button class="btn btn-outline-secondary" name="action" value="discard">{% translate "Discard" %}</button>
+</form>
+{% endif %}
+<h2 class="h6">{% translate "Findings" %}</h2>
+<table class="table table-sm">
+  <thead class="table-light"><tr><th>{% translate "Level" %}</th><th>{% translate "Sheet" %}</th><th>{% translate "Row" %}</th><th>{% translate "Message" %}</th></tr></thead>
+  <tbody>{% for i in issues %}{% if i.level != 'INFO' %}
+  <tr class="{% if i.level == 'ERROR' %}table-danger{% else %}table-warning{% endif %}"><td>{{ i.level }}</td><td>{{ i.sheet }}</td><td>{{ i.row|default_if_none:"" }}</td><td>{{ i.message }}</td></tr>
+  {% endif %}{% empty %}<tr><td colspan="4" class="text-muted">{% translate "No findings." %}</td></tr>{% endfor %}</tbody>
+</table>
+<h2 class="h6">{% translate "Sheets" %}</h2>
+<table class="table table-sm">
+  <thead class="table-light"><tr><th>{% translate "Sheet" %}</th><th>{% translate "Company name in sheet" %}</th><th class="text-end">{% translate "Voyages" %}</th><th class="text-end">{% translate "Vessel rows without voyage" %}</th><th class="text-end">{% translate "Unlinked notes" %}</th></tr></thead>
+  <tbody>{% for s in sheets %}<tr><td>{{ s.sheet }}</td><td>{{ s.company_name }}</td><td class="text-end">{{ s.voyages|length }}</td><td class="text-end">{{ s.placeholders|length }}</td><td class="text-end">{{ s.notes|length }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

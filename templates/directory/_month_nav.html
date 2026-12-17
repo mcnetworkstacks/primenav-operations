@@ -1,0 +1,6 @@
+{% load i18n %}
+<div class="btn-group btn-group-sm" role="group" aria-label="{% translate 'Month' %}">
+  <a class="btn btn-outline-primary" href="?month={{ prev_month|date:'Y-m' }}">‹ {{ prev_month|date:"m/Y" }}</a>
+  <span class="btn btn-primary disabled">{{ month|date:"F Y" }}</span>
+  <a class="btn btn-outline-primary" href="?month={{ next_month|date:'Y-m' }}">{{ next_month|date:"m/Y" }} ›</a>
+</div>

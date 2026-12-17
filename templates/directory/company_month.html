@@ -1,0 +1,69 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ company.short_name }} · {{ month|date:"m/Y" }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+  <h1 class="h4 mb-0"><a href="{{ company.get_absolute_url }}" class="text-decoration-none">{{ company.short_name }}</a></h1>
+  <span class="text-muted">{{ company.name }}</span>
+  {% include "directory/_month_nav.html" %}
+  {% if perms.directory.export_workbook %}<a class="btn btn-sm btn-outline-success" href="{% url 'directory:export' %}?month={{ month|date:'Y-m' }}&company={{ company.pk }}">{% translate "Export to Excel" %}</a>{% endif %}
+</div>
+<p class="small text-muted mb-2">{% translate "Voyages active during the month. Open voyages (no EOSP) are highlighted and appear every month until closed. Times are UTC." %}</p>
+<div class="table-responsive">
+<table class="table table-sm table-hover align-middle voyage-table">
+  {% include "directory/_table_head.html" %}
+  <tbody>
+  {% for v in voyages %}{% include "directory/_voyage_row.html" %}{% empty %}
+    <tr><td colspan="11" class="text-muted">{% translate "No voyages in this month." %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+
+{% if form %}
+<div class="card mb-4" id="new">
+  <div class="card-header">{% translate "New voyage" %}</div>
+  <div class="card-body">
+    <form method="post" action="{% url 'directory:voyage_create' company.pk %}">{% csrf_token %}
+      <input type="hidden" name="month" value="{{ month|date:'Y-m' }}">
+      {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+      <div class="row g-2">
+        {% for field in form %}
+        <div class="{% if field.name == 'general_note' %}col-12{% elif field.name == 'remarks' %}col-md-6{% else %}col-6 col-md-3 col-lg-2{% endif %}">
+          <label class="form-label small mb-0" for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+        </div>
+        {% endfor %}
+      </div>
+      <button class="btn btn-primary btn-sm mt-2">{% translate "Add voyage" %}</button>
+      <a class="btn btn-link btn-sm mt-2" href="{% url 'directory:vessel_new' %}?company={{ company.pk }}">{% translate "New vessel" %}</a>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div class="card mb-4" id="notes">
+  <div class="card-header">{% translate "Notes for the month" %}</div>
+  <ul class="list-group list-group-flush">
+    {% for n in notes %}
+    <li class="list-group-item d-flex justify-content-between align-items-start">
+      <div>{% if n.vessel %}<strong>{{ n.vessel.name }}</strong>{% if n.service %} ({{ n.service.code }}){% endif %}: {% endif %}{{ n.text|linebreaksbr }}</div>
+      {% if perms.directory.delete_monthlynote %}
+      <form method="post" action="{% url 'directory:note_delete' n.pk %}" onsubmit="return confirm('{% translate "Delete this note?" %}')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">×</button></form>
+      {% endif %}
+    </li>
+    {% empty %}<li class="list-group-item text-muted">{% translate "No notes." %}</li>{% endfor %}
+  </ul>
+  {% if note_form %}
+  <div class="card-body">
+    <form method="post" action="{% url 'directory:note_create' company.pk %}" class="row g-2">{% csrf_token %}
+      <input type="hidden" name="month" value="{{ month|date:'Y-m' }}">
+      <div class="col-md-3">{{ note_form.vessel }}</div>
+      <div class="col-md-2">{{ note_form.service }}</div>
+      <div class="col-md-5">{{ note_form.text }}</div>
+      <div class="col-md-2"><button class="btn btn-sm btn-outline-primary">{% translate "Add note" %}</button></div>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

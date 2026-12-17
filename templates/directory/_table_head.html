@@ -1,0 +1,6 @@
+{% load i18n %}
+<thead class="table-light"><tr>
+  <th></th><th>{% translate "Service" %}</th><th>{% translate "Vessel" %}</th><th>{% translate "Reference" %}</th>
+  <th>{% translate "Departure" %}</th><th>{% translate "Arrival" %}</th><th>SOSP (UTC)</th><th>EOSP (UTC)</th>
+  <th class="text-end">{% translate "Steaming days" %}</th><th>{% translate "Remarks" %}</th>{% if can_edit %}<th></th>{% endif %}
+</tr></thead>

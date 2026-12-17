@@ -1,3 +1,5 @@
 /* PrimeNav application styles */
 body { background: #f6f8fa; }
 .table { background: #fff; }
+.voyage-table td, .voyage-table th { font-size: .875rem; }
+.voyage-table input, .voyage-table select { min-width: 6rem; }

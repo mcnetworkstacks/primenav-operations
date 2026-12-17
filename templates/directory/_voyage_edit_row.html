@@ -1,0 +1,17 @@
+{% load i18n %}
+<tr id="voyage-{{ v.pk }}" class="table-warning">
+  <td><input type="hidden" name="month" value="{{ month|date:'Y-m' }}"></td>
+  <td>{{ form.service }}{{ form.service.errors }}</td>
+  <td>{{ form.vessel }}{{ form.vessel.errors }}</td>
+  <td>{{ form.reference }}{{ form.reference.errors }}</td>
+  <td>{{ form.departure }}</td>
+  <td>{{ form.arrival }}</td>
+  <td>{{ form.sosp }}{{ form.sosp.errors }}</td>
+  <td>{{ form.eosp }}{{ form.eosp.errors }}</td>
+  <td style="min-width:6rem">{{ form.steaming_days }}{{ form.steaming_days.errors }}</td>
+  <td>{{ form.remarks }}{{ form.general_note }}{{ form.non_field_errors }}</td>
+  <td class="text-nowrap">
+    <button class="btn btn-sm btn-primary" hx-post="{% url 'directory:voyage_edit' v.pk %}" hx-include="closest tr" hx-target="closest tr" hx-swap="outerHTML">{% translate "Save" %}</button>
+    <button class="btn btn-sm btn-outline-secondary" hx-get="{% url 'directory:voyage_row' v.pk %}?month={{ month|date:'Y-m' }}" hx-target="closest tr" hx-swap="outerHTML">{% translate "Cancel" %}</button>
+  </td>
+</tr>

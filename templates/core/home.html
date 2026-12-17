@@ -2,10 +2,19 @@
 {% block title %}{% translate "Home" %}{% endblock %}
 {% block content %}
 <h1 class="h4">{% translate "Operation Directory" %}</h1>
-<p class="text-muted">{% translate "Step 1: foundation. Company, vessel and voyage screens are added in Step 2." %}</p>
-<dl class="row">
-  <dt class="col-sm-3">{% translate "User" %}</dt><dd class="col-sm-9">{{ user.get_username }}</dd>
-  <dt class="col-sm-3">{% translate "Roles" %}</dt>
-  <dd class="col-sm-9">{% for r in user_roles %}<span class="badge text-bg-secondary me-1">{{ r }}</span>{% empty %}<span class="text-muted">{% translate "No role" %}</span>{% endfor %}</dd>
-</dl>
+{% if perms.directory.view_voyage %}
+<div class="row g-3 my-2">
+  <div class="col-sm-6 col-lg-3"><a class="card text-decoration-none h-100" href="{% url 'directory:month_all' %}"><div class="card-body"><div class="h5">{% translate "Voyages of the month" %}</div><div class="text-muted small">{% translate "All companies, filters, export" %}</div></div></a></div>
+  <div class="col-sm-6 col-lg-3"><a class="card text-decoration-none h-100" href="{% url 'directory:fleet' %}"><div class="card-body"><div class="h5">{% translate "Fleet" %}</div><div class="text-muted small">{% translate "Companies and vessels" %}</div></div></a></div>
+  {% if perms.directory.import_workbook %}
+  <div class="col-sm-6 col-lg-3"><a class="card text-decoration-none h-100" href="{% url 'directory:import_upload' %}"><div class="card-body"><div class="h5">{% translate "Import Excel" %}</div><div class="text-muted small">{% translate "Load an existing Operation Directory file" %}</div></div></a></div>
+  {% endif %}
+</div>
+{% if open_count is not None %}
+<p>{% blocktranslate %}Open voyages: {{ open_count }}. Voyages with warnings this month: {{ warn_count }}.{% endblocktranslate %}
+  {% if warn_count %}<a href="{% url 'directory:month_all' %}?warn=1">{% translate "Show" %}</a>{% endif %}</p>
+{% endif %}
+{% else %}
+<p class="text-muted">{% translate "You have no role yet. Ask an administrator to assign one." %}</p>
+{% endif %}
 {% endblock %}

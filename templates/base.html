@@ -14,7 +14,13 @@
     <a class="navbar-brand text-white" href="{% url 'home' %}">PrimeNav</a>
     {% if user.is_authenticated %}
     <ul class="navbar-nav me-auto">
-      <li class="nav-item"><a class="nav-link text-white" href="{% url 'home' %}">{% translate "Home" %}</a></li>
+      {% if perms.directory.view_voyage %}
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'directory:month_all' %}">{% translate "Voyages" %}</a></li>
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'directory:fleet' %}">{% translate "Fleet" %}</a></li>
+      {% endif %}
+      {% if perms.directory.import_workbook %}
+      <li class="nav-item"><a class="nav-link text-white" href="{% url 'directory:import_upload' %}">{% translate "Import Excel" %}</a></li>
+      {% endif %}
       {% if perms.core.view_audit_trail %}
       <li class="nav-item"><a class="nav-link text-white" href="{% url 'audit_log' %}">{% translate "Audit log" %}</a></li>
       {% endif %}

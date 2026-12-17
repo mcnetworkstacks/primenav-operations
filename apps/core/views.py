@@ -13,6 +13,7 @@ from django.core.paginator import Paginator
 from django.db import connection
 from django.http import JsonResponse
 from django.shortcuts import redirect, render
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -43,7 +44,16 @@ def healthz(request):
 
 @login_required
 def home(request):
-    return render(request, "core/home.html")
+    ctx = {"open_count": None, "warn_count": 0}
+    if request.user.has_perm("directory.view_voyage"):
+        from apps.directory.checks import check_voyages
+        from apps.directory.models import Voyage
+
+        month = timezone.now().date().replace(day=1)
+        this_month = list(Voyage.objects.active_in_month(month).select_related("vessel"))
+        ctx["open_count"] = Voyage.objects.filter(eosp__isnull=True).count()
+        ctx["warn_count"] = len(check_voyages(this_month))
+    return render(request, "core/home.html", ctx)
 
 
 def _safe_next(request, default="home"):

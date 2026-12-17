@@ -17,5 +17,5 @@ class CoreConfig(AppConfig):
         from . import signals
 
         signals.register_defaults()
-        # Runs after Django has created this app's permissions.
-        post_migrate.connect(_sync_roles, sender=self, dispatch_uid="core_sync_roles")
+        # Runs after each app's migrations (and after Django created that app's permissions).
+        post_migrate.connect(_sync_roles, dispatch_uid="core_sync_roles")

@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{% translate "Import Excel" %}{% endblock %}
+{% block content %}
+<div class="row"><div class="col-lg-6">
+<h1 class="h4">{% translate "Import the Excel Operation Directory" %}</h1>
+<p class="text-muted small">{% translate "The file is checked first and nothing is saved until you confirm. Importing the same file twice creates nothing new; a later month's file closes voyages that were open." %}</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+  {% for field in form %}
+  <div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+    <input class="form-control" {% if field.name == 'workbook' %}type="file" accept=".xlsx,.xlsm"{% else %}type="month" value="{{ field.value|date:'Y-m'|default:field.value|default_if_none:'' }}"{% endif %} name="{{ field.html_name }}" id="{{ field.id_for_label }}" required>
+    {% for e in field.errors %}<div class="text-danger small">{{ e }}</div>{% endfor %}
+  </div>
+  {% endfor %}
+  <button class="btn btn-primary">{% translate "Check file" %}</button>
+</form>
+</div>
+<div class="col-lg-6">
+<h2 class="h6 mt-4 mt-lg-0">{% translate "Recent imports" %}</h2>
+<table class="table table-sm"><tbody>
+{% for b in batches %}<tr><td>{{ b.uploaded_at|date:"d-m-Y H:i" }}</td><td>{{ b.file_name }}</td><td>{{ b.month|date:"m/Y" }}</td><td>{{ b.get_status_display }}</td><td>{{ b.uploaded_by }}</td>
+<td>{% if b.status == 'PREVIEW' %}<a href="{% url 'directory:import_preview' b.pk %}">{% translate "open" %}</a>{% elif b.status == 'APPLIED' %}<a href="{% url 'directory:import_result' b.pk %}">{% translate "result" %}</a>{% endif %}</td></tr>
+{% empty %}<tr><td class="text-muted">{% translate "None yet." %}</td></tr>{% endfor %}
+</tbody></table>
+</div></div>
+{% endblock %}

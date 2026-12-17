@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ vessel.name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+  <h1 class="h4 mb-0">{{ vessel.name }}</h1>
+  <a href="{{ vessel.company.get_absolute_url }}">{{ vessel.company.short_name }}</a>
+  {% if vessel.imo_number %}<span class="text-muted">IMO {{ vessel.imo_number }}</span>{% endif %}
+  <span class="badge text-bg-{% if vessel.status == 'ACTIVE' %}success{% else %}secondary{% endif %}">{{ vessel.get_status_display }}</span>
+  {% if perms.directory.change_vessel %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'directory:vessel_edit' vessel.pk %}">{% translate "Edit" %}</a>{% endif %}
+  {% if perms.directory.delete_vessel and not voyages %}
+  <form method="post" action="{% url 'directory:vessel_delete' vessel.pk %}" onsubmit="return confirm('{% translate "Delete this vessel?" %}')">{% csrf_token %}<button class="btn btn-sm btn-outline-danger">{% translate "Delete" %}</button></form>
+  {% endif %}
+</div>
+{% if vessel.notes %}<p>{{ vessel.notes|linebreaksbr }}</p>{% endif %}
+<h2 class="h6">{% translate "Voyages" %}</h2>
+<div class="table-responsive"><table class="table table-sm table-hover align-middle">
+  {% include "directory/_table_head.html" with can_edit=False %}
+  <tbody>{% for v in voyages %}{% include "directory/_voyage_row.html" with can_edit=False %}{% empty %}<tr><td colspan="10" class="text-muted">{% translate "No voyages." %}</td></tr>{% endfor %}</tbody>
+</table></div>
+{% if notes %}<h2 class="h6">{% translate "Monthly notes" %}</h2>
+<ul>{% for n in notes %}<li>{{ n.month|date:"m/Y" }} · {{ n.company.short_name }}: {{ n.text }}</li>{% endfor %}</ul>{% endif %}
+{% endblock %}

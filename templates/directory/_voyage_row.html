@@ -1,0 +1,21 @@
+{% load i18n directory_tags %}
+<tr id="voyage-{{ v.pk }}" class="{% if v.is_open %}table-info{% endif %}">
+  <td class="text-nowrap">{% if v.warnings %}<span class="badge text-bg-warning" title="{% for w in v.warnings %}{{ w.message }}&#10;{% endfor %}" aria-label="{% translate 'Warnings' %}">!{{ v.warnings|length }}</span>{% endif %}</td>
+  <td>{{ v.service.code }}</td>
+  <td><a href="{% url 'directory:vessel_detail' v.vessel_id %}">{{ v.vessel.name }}</a></td>
+  <td class="font-monospace small">{{ v.reference }}</td>
+  <td>{{ v.departure }}</td>
+  <td>{{ v.arrival }}</td>
+  <td class="text-nowrap">{{ v.sosp|utc }}</td>
+  <td class="text-nowrap">{% if v.eosp %}{{ v.eosp|utc }}{% else %}<span class="text-muted" title="{% translate 'Open voyage' %}">…</span>{% endif %}</td>
+  <td class="text-end">{{ v.steaming_days|days }}</td>
+  <td>{{ v.remarks }}{% if v.general_note %}<div class="small text-muted fst-italic">{{ v.general_note|linebreaksbr }}</div>{% endif %}</td>
+  {% if can_edit %}
+  <td class="text-nowrap">
+    <button class="btn btn-sm btn-outline-secondary" hx-get="{% url 'directory:voyage_edit' v.pk %}?month={{ month|date:'Y-m' }}" hx-target="#voyage-{{ v.pk }}" hx-swap="outerHTML">{% translate "Edit" %}</button>
+    {% if perms.directory.delete_voyage %}
+    <button class="btn btn-sm btn-outline-danger" hx-post="{% url 'directory:voyage_delete' v.pk %}" hx-target="#voyage-{{ v.pk }}" hx-swap="outerHTML" hx-confirm="{% translate 'Delete this voyage?' %} {{ v.reference }}">×</button>
+    {% endif %}
+  </td>
+  {% endif %}
+</tr>

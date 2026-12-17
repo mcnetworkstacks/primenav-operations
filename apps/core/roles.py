@@ -5,8 +5,8 @@ Phase 1 roles:
 - ACCOUNTING: reads and exports; cannot edit.
 - ADMIN: manages users and reads the audit trail.
 
-Model permissions for Phase 1 data are added to these groups when those models are
-created (step 2). Superusers bypass groups and should be limited to NetworkStacks.
+Groups and their permissions are synchronised after every `migrate`.
+Superusers bypass groups and should be limited to NetworkStacks administrators.
 """
 
 OPERATIONS = "OPERATIONS"
@@ -16,10 +16,27 @@ ADMIN = "ADMIN"
 ALL_ROLES = (OPERATIONS, ACCOUNTING, ADMIN)
 
 # Permissions (app_label.codename) each role gets. Extended in later steps.
+_VIEW = [f"directory.view_{m}" for m in ("company", "service", "vessel", "voyage", "monthlynote")]
+_EDIT = [
+    f"directory.{action}_{m}"
+    for m in ("company", "vessel", "voyage", "monthlynote")
+    for action in ("add", "change", "delete")
+]
+
 ROLE_PERMISSIONS = {
-    OPERATIONS: [],
-    ACCOUNTING: [],
+    OPERATIONS: [
+        *_VIEW,
+        *_EDIT,
+        "directory.import_workbook",
+        "directory.export_workbook",
+        "directory.view_importbatch",
+    ],
+    ACCOUNTING: [*_VIEW, "directory.export_workbook"],
     ADMIN: [
+        *_VIEW,
+        "directory.export_workbook",
+        "directory.add_service",
+        "directory.change_service",
         "core.view_audit_trail",
         "auth.view_user",
         "auth.add_user",

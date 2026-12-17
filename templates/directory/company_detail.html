@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% load i18n %}
+{% block title %}{{ company.short_name }}{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap align-items-center gap-3 mb-2">
+  <h1 class="h4 mb-0">{{ company.short_name }}</h1><span class="text-muted">{{ company.name }}</span>
+  {% if not company.is_active %}<span class="badge text-bg-secondary">{% translate "inactive" %}</span>{% endif %}
+  <a class="btn btn-sm btn-primary" href="{% url 'directory:company_month' company.pk %}?month={{ month|date:'Y-m' }}">{% translate "Voyages this month" %}</a>
+  {% if perms.directory.change_company %}<a class="btn btn-sm btn-outline-secondary" href="{% url 'directory:company_edit' company.pk %}">{% translate "Edit" %}</a>{% endif %}
+  {% if perms.directory.add_vessel %}<a class="btn btn-sm btn-outline-primary" href="{% url 'directory:vessel_new' %}?company={{ company.pk }}">{% translate "New vessel" %}</a>{% endif %}
+</div>
+{% if company.notes %}<p>{{ company.notes|linebreaksbr }}</p>{% endif %}
+<table class="table table-sm table-hover">
+  <thead class="table-light"><tr><th>{% translate "Vessel" %}</th><th>IMO</th><th>{% translate "Status" %}</th><th class="text-end">{% translate "Voyages" %}</th></tr></thead>
+  <tbody>{% for v in vessels %}
+    <tr class="{% if v.status != 'ACTIVE' %}text-muted{% endif %}"><td><a href="{{ v.get_absolute_url }}">{{ v.name }}</a></td><td>{{ v.imo_number }}</td><td>{{ v.get_status_display }}</td><td class="text-end">{{ v.n_voyages }}</td></tr>
+  {% empty %}<tr><td colspan="4" class="text-muted">{% translate "No vessels." %}</td></tr>{% endfor %}</tbody>
+</table>
+{% endblock %}

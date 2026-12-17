@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 08:12+0000\n"
+"POT-Creation-Date: 2026-12-17 08:28+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,12 +16,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
 #: apps/core/forms.py:7
 msgid "6-digit code"
 msgstr "Κωδικός 6 ψηφίων"
 
 #: apps/core/models.py:14 templates/core/audit_log.html:7
-#: templates/core/audit_log.html:11 templates/core/home.html:7
+#: templates/core/audit_log.html:11
 msgid "User"
 msgstr "Χρήστης"
 
@@ -73,32 +74,338 @@ msgstr "εγγραφή ελέγχου"
 msgid "audit log"
 msgstr "αρχείο ελέγχου"
 
-#: apps/core/views.py:70
+#: apps/core/views.py:82
 msgid "Two-step verification is now on."
 msgstr "Ο έλεγχος δύο βημάτων ενεργοποιήθηκε."
 
-#: apps/core/views.py:72 apps/core/views.py:93
+#: apps/core/views.py:84 apps/core/views.py:105
 msgid "Wrong code. Please try again."
 msgstr "Λάθος κωδικός. Δοκιμάστε ξανά."
 
-#: templates/base.html:17 templates/core/home.html:2
-msgid "Home"
-msgstr "Αρχική"
+#: apps/directory/checks.py:51
+msgid "Reference number is not in the usual format (RM-/WR- and 11 digits)."
+msgstr "Ο αριθμός αναφοράς δεν έχει τη συνήθη μορφή (RM-/WR- και 11 ψηφία)."
 
-#: templates/base.html:19 templates/core/audit_log.html:2
+#: apps/directory/checks.py:53
+msgid "The same reference number is used by another voyage."
+msgstr "Ο ίδιος αριθμός αναφοράς χρησιμοποιείται σε άλλο ταξίδι."
+
+#: apps/directory/checks.py:60
+msgid "Overlaps in time with another voyage of the same vessel."
+msgstr "Επικαλύπτεται χρονικά με άλλο ταξίδι του ίδιου πλοίου."
+
+#: apps/directory/checks.py:63
+#, python-format
+msgid "The vessel belongs to company %(c)s."
+msgstr "Το πλοίο ανήκει στην εταιρεία %(c)s."
+
+#: apps/directory/checks.py:66
+#, python-format
+msgid "Open for more than %(d)s days: is EOSP missing?"
+msgstr "Ανοιχτό για περισσότερες από %(d)s ημέρες: λείπει το EOSP;"
+
+#: apps/directory/checks.py:69
+msgid "Steaming days filled in although the voyage is open."
+msgstr "Έχουν συμπληρωθεί ημέρες πλεύσης ενώ το ταξίδι είναι ανοιχτό."
+
+#: apps/directory/checks.py:73
+msgid "Steaming days exceed the days between SOSP and EOSP."
+msgstr "Οι ημέρες πλεύσης ξεπερνούν τις ημέρες μεταξύ SOSP και EOSP."
+
+#: apps/directory/checks.py:75
+msgid "SOSP is in the future."
+msgstr "Το SOSP είναι στο μέλλον."
+
+#: apps/directory/forms.py:29
+msgid "A company with this short name already exists."
+msgstr "Υπάρχει ήδη εταιρεία με αυτό το σύντομο όνομα."
+
+#: apps/directory/forms.py:48
+msgid "This company already has a vessel with this name."
+msgstr "Η εταιρεία έχει ήδη πλοίο με αυτό το όνομα."
+
+#: apps/directory/forms.py:53 apps/directory/models.py:125
+msgid "SOSP (UTC)"
+msgstr "SOSP (UTC)"
+
+#: apps/directory/forms.py:55 apps/directory/models.py:127
+msgid "EOSP (UTC)"
+msgstr "EOSP (UTC)"
+
+#: apps/directory/forms.py:122
+msgid "Excel file (.xlsx)"
+msgstr "Αρχείο Excel (.xlsx)"
+
+#: apps/directory/forms.py:124
+msgid "Month of the file"
+msgstr "Μήνας του αρχείου"
+
+#: apps/directory/forms.py:130
+msgid "Please upload an .xlsx file."
+msgstr "Ανεβάστε αρχείο .xlsx."
+
+#: apps/directory/forms.py:132
+msgid "The file is larger than 20 MB."
+msgstr "Το αρχείο είναι μεγαλύτερο από 20 MB."
+
+#: apps/directory/models.py:23
+msgid "The IMO number must have 7 digits."
+msgstr "Ο αριθμός IMO πρέπει να έχει 7 ψηφία."
+
+#: apps/directory/models.py:26
+msgid "Invalid IMO number (check digit)."
+msgstr "Μη έγκυρος αριθμός IMO (ψηφίο ελέγχου)."
+
+#: apps/directory/models.py:37
+msgid "short name"
+msgstr "σύντομο όνομα"
+
+#: apps/directory/models.py:37
+msgid "Name used by staff, e.g. NEWPORT"
+msgstr "Όνομα που χρησιμοποιεί το προσωπικό, π.χ. NEWPORT"
+
+#: apps/directory/models.py:38
+msgid "company name"
+msgstr "επωνυμία εταιρείας"
+
+#: apps/directory/models.py:38
+msgid "Full name as shown on the sheet"
+msgstr "Πλήρης επωνυμία όπως εμφανίζεται στο φύλλο"
+
+#: apps/directory/models.py:39 apps/directory/models.py:66
+msgid "active"
+msgstr "ενεργή"
+
+#: apps/directory/models.py:40 apps/directory/models.py:87
+msgid "notes"
+msgstr "σημειώσεις"
+
+#: apps/directory/models.py:42
+msgid "Excel sheet names"
+msgstr "Ονόματα φύλλων Excel"
+
+#: apps/directory/models.py:42
+msgid "Sheet names that import into this company"
+msgstr "Ονόματα φύλλων που εισάγονται σε αυτή την εταιρεία"
+
+#: apps/directory/models.py:47 apps/directory/models.py:85
+#: apps/directory/models.py:119
+msgid "company"
+msgstr "εταιρεία"
+
+#: apps/directory/models.py:48
+msgid "companies"
+msgstr "εταιρείες"
+
+#: apps/directory/models.py:63
+msgid "code"
+msgstr "κωδικός"
+
+#: apps/directory/models.py:64
+msgid "name (English)"
+msgstr "όνομα (Αγγλικά)"
+
+#: apps/directory/models.py:65
+msgid "name (Greek)"
+msgstr "όνομα (Ελληνικά)"
+
+#: apps/directory/models.py:70 apps/directory/models.py:121
+msgid "service"
+msgstr "υπηρεσία"
+
+#: apps/directory/models.py:71
+msgid "services"
+msgstr "υπηρεσίες"
+
+#: apps/directory/models.py:79
+msgid "Active"
+msgstr "Ενεργό"
+
+#: apps/directory/models.py:80
+msgid "Sold"
+msgstr "Πωλήθηκε"
+
+#: apps/directory/models.py:81
+msgid "Inactive"
+msgstr "Ανενεργό"
+
+#: apps/directory/models.py:83
+msgid "vessel name"
+msgstr "όνομα πλοίου"
+
+#: apps/directory/models.py:84
+msgid "IMO number"
+msgstr "Αριθμός IMO"
+
+#: apps/directory/models.py:86
+msgid "status"
+msgstr "κατάσταση"
+
+#: apps/directory/models.py:91 apps/directory/models.py:120
+msgid "vessel"
+msgstr "πλοίο"
+
+#: apps/directory/models.py:92
+msgid "vessels"
+msgstr "πλοία"
+
+#: apps/directory/models.py:122
+msgid "reference number"
+msgstr "αριθμός αναφοράς"
+
+#: apps/directory/models.py:123
+msgid "departure"
+msgstr "αναχώρηση"
+
+#: apps/directory/models.py:124
+msgid "arrival"
+msgstr "άφιξη"
+
+#: apps/directory/models.py:127
+msgid "Leave empty while the voyage is open"
+msgstr "Αφήστε κενό όσο το ταξίδι είναι ανοιχτό"
+
+#: apps/directory/models.py:130
+msgid "steaming days"
+msgstr "ημέρες πλεύσης"
+
+#: apps/directory/models.py:132
+msgid "remarks"
+msgstr "παρατηρήσεις"
+
+#: apps/directory/models.py:133
+msgid "general note"
+msgstr "γενική σημείωση"
+
+#: apps/directory/models.py:141
+msgid "voyage"
+msgstr "ταξίδι"
+
+#: apps/directory/models.py:142
+msgid "voyages"
+msgstr "ταξίδια"
+
+#: apps/directory/models.py:159
+msgid "EOSP cannot be before SOSP."
+msgstr "Το EOSP δεν μπορεί να είναι πριν από το SOSP."
+
+#: apps/directory/models.py:173 apps/directory/models.py:199
+msgid "month"
+msgstr "μήνας"
+
+#: apps/directory/models.py:173
+msgid "First day of the month"
+msgstr "Πρώτη ημέρα του μήνα"
+
+#: apps/directory/models.py:176
+msgid "note"
+msgstr "σημείωση"
+
+#: apps/directory/models.py:181
+msgid "monthly note"
+msgstr "σημείωση μήνα"
+
+#: apps/directory/models.py:182
+msgid "monthly notes"
+msgstr "σημειώσεις μήνα"
+
+#: apps/directory/models.py:193
+msgid "Preview"
+msgstr "Προεπισκόπηση"
+
+#: apps/directory/models.py:194
+msgid "Imported"
+msgstr "Εισήχθη"
+
+#: apps/directory/models.py:195
+msgid "Discarded"
+msgstr "Απορρίφθηκε"
+
+#: apps/directory/models.py:209
+msgid "Excel import"
+msgstr "Εισαγωγή Excel"
+
+#: apps/directory/models.py:210
+msgid "Excel imports"
+msgstr "Εισαγωγές Excel"
+
+#: apps/directory/views.py:141
+#, python-format
+msgid "Voyage %(ref)s saved."
+msgstr "Το ταξίδι %(ref)s αποθηκεύτηκε."
+
+#: apps/directory/views.py:193
+msgid "The note was not saved: text is required."
+msgstr "Η σημείωση δεν αποθηκεύτηκε: το κείμενο είναι υποχρεωτικό."
+
+#: apps/directory/views.py:244 apps/directory/views.py:275
+msgid "Saved."
+msgstr "Αποθηκεύτηκε."
+
+#: apps/directory/views.py:246 templates/directory/fleet.html:6
+msgid "New company"
+msgstr "Νέα εταιρεία"
+
+#: apps/directory/views.py:277 templates/directory/company_detail.html:9
+#: templates/directory/company_month.html:39 templates/directory/fleet.html:7
+msgid "New vessel"
+msgstr "Νέο πλοίο"
+
+#: apps/directory/views.py:288
+msgid "Vessel deleted."
+msgstr "Το πλοίο διαγράφηκε."
+
+#: apps/directory/views.py:291
+msgid ""
+"This vessel has voyages and cannot be deleted. Mark it as sold or inactive "
+"instead."
+msgstr ""
+"Το πλοίο έχει ταξίδια και δεν μπορεί να διαγραφεί. Σημειώστε το ως πωλημένο "
+"ή ανενεργό."
+
+#: apps/directory/views.py:328
+msgid "The file could not be read as an Excel workbook."
+msgstr "Το αρχείο δεν μπόρεσε να διαβαστεί ως αρχείο Excel."
+
+#: apps/directory/views.py:383
+msgid "Import discarded."
+msgstr "Η εισαγωγή ακυρώθηκε."
+
+#: apps/directory/views.py:393
+msgid "Import completed."
+msgstr "Η εισαγωγή ολοκληρώθηκε."
+
+#: templates/base.html:18 templates/directory/company_detail.html:13
+#: templates/directory/import_preview.html:8
+#: templates/directory/import_preview.html:30
+#: templates/directory/vessel_detail.html:15
+msgid "Voyages"
+msgstr "Ταξίδια"
+
+#: templates/base.html:19 templates/core/home.html:8
+#: templates/directory/fleet.html:2 templates/directory/fleet.html:5
+msgid "Fleet"
+msgstr "Στόλος"
+
+#: templates/base.html:22 templates/core/home.html:10
+#: templates/directory/import_upload.html:2
+msgid "Import Excel"
+msgstr "Εισαγωγή Excel"
+
+#: templates/base.html:25 templates/core/audit_log.html:2
 #: templates/core/audit_log.html:4
 msgid "Audit log"
 msgstr "Αρχείο ελέγχου"
 
-#: templates/base.html:22
+#: templates/base.html:28
 msgid "Administration"
 msgstr "Διαχείριση"
 
-#: templates/base.html:30
+#: templates/base.html:36
 msgid "Language"
 msgstr "Γλώσσα"
 
-#: templates/base.html:40
+#: templates/base.html:46
 msgid "Sign out"
 msgstr "Αποσύνδεση"
 
@@ -106,7 +413,7 @@ msgstr "Αποσύνδεση"
 msgid "Entity"
 msgstr "Οντότητα"
 
-#: templates/core/audit_log.html:8
+#: templates/core/audit_log.html:8 templates/directory/month_all.html:23
 msgid "Filter"
 msgstr "Φίλτρο"
 
@@ -122,22 +429,398 @@ msgstr "Ενέργεια"
 msgid "No entries."
 msgstr "Δεν υπάρχουν εγγραφές."
 
-#: templates/core/home.html:4
+#: templates/core/home.html:2
+msgid "Home"
+msgstr "Αρχική"
+
+#: templates/core/home.html:4 templates/directory/month_all.html:2
+#: templates/directory/month_all.html:5
 msgid "Operation Directory"
 msgstr "Operation Directory"
 
-#: templates/core/home.html:5
-msgid ""
-"Step 1: foundation. Company, vessel and voyage screens are added in Step 2."
-msgstr ""
+#: templates/core/home.html:7
+msgid "Voyages of the month"
+msgstr "Ταξίδια του μήνα"
+
+#: templates/core/home.html:7
+msgid "All companies, filters, export"
+msgstr "Όλες οι εταιρείες, φίλτρα, εξαγωγή"
 
 #: templates/core/home.html:8
-msgid "Roles"
-msgstr "Ρόλοι"
+msgid "Companies and vessels"
+msgstr "Εταιρείες και πλοία"
 
-#: templates/core/home.html:9
-msgid "No role"
-msgstr "Κανένας ρόλος"
+#: templates/core/home.html:10
+msgid "Load an existing Operation Directory file"
+msgstr "Φόρτωση υπάρχοντος αρχείου Operation Directory"
+
+#: templates/core/home.html:14
+#, python-format
+msgid ""
+"Open voyages: %(open_count)s. Voyages with warnings this month: "
+"%(warn_count)s."
+msgstr ""
+"Ανοιχτά ταξίδια: %(open_count)s. Ταξίδια με προειδοποιήσεις αυτόν τον μήνα: "
+"%(warn_count)s."
+
+#: templates/core/home.html:15
+msgid "Show"
+msgstr "Εμφάνιση"
+
+#: templates/core/home.html:18
+msgid "You have no role yet. Ask an administrator to assign one."
+msgstr "Δεν έχετε ακόμη ρόλο. Ζητήστε από έναν διαχειριστή να σας ορίσει."
+
+#: templates/directory/_month_nav.html:2
+msgid "Month"
+msgstr "Μήνας"
+
+#: templates/directory/_table_head.html:3
+#: templates/directory/month_all.html:15
+msgid "Service"
+msgstr "Υπηρεσία"
+
+#: templates/directory/_table_head.html:3
+#: templates/directory/company_detail.html:13
+msgid "Vessel"
+msgstr "Πλοίο"
+
+#: templates/directory/_table_head.html:3
+msgid "Reference"
+msgstr "Αναφορά"
+
+#: templates/directory/_table_head.html:4
+msgid "Departure"
+msgstr "Αναχώρηση"
+
+#: templates/directory/_table_head.html:4
+msgid "Arrival"
+msgstr "Άφιξη"
+
+#: templates/directory/_table_head.html:5
+msgid "Steaming days"
+msgstr "Ημέρες πλεύσης"
+
+#: templates/directory/_table_head.html:5
+msgid "Remarks"
+msgstr "Παρατηρήσεις"
+
+#: templates/directory/_voyage_edit_row.html:14
+#: templates/directory/form.html:19
+msgid "Save"
+msgstr "Αποθήκευση"
+
+#: templates/directory/_voyage_edit_row.html:15
+#: templates/directory/form.html:20
+msgid "Cancel"
+msgstr "Άκυρο"
+
+#: templates/directory/_voyage_row.html:3
+#: templates/directory/import_preview.html:13
+msgid "Warnings"
+msgstr "Προειδοποιήσεις"
+
+#: templates/directory/_voyage_row.html:10
+msgid "Open voyage"
+msgstr "Ανοιχτό ταξίδι"
+
+#: templates/directory/_voyage_row.html:15
+#: templates/directory/company_detail.html:8
+#: templates/directory/vessel_detail.html:9
+msgid "Edit"
+msgstr "Επεξεργασία"
+
+#: templates/directory/_voyage_row.html:17
+msgid "Delete this voyage?"
+msgstr "Διαγραφή αυτού του ταξιδιού;"
+
+#: templates/directory/company_detail.html:6
+msgid "inactive"
+msgstr "ανενεργή"
+
+#: templates/directory/company_detail.html:7
+msgid "Voyages this month"
+msgstr "Ταξίδια αυτού του μήνα"
+
+#: templates/directory/company_detail.html:13
+msgid "Status"
+msgstr "Κατάσταση"
+
+#: templates/directory/company_detail.html:16
+msgid "No vessels."
+msgstr "Δεν υπάρχουν πλοία."
+
+#: templates/directory/company_month.html:8
+msgid "Export to Excel"
+msgstr "Εξαγωγή σε Excel"
+
+#: templates/directory/company_month.html:10
+msgid ""
+"Voyages active during the month. Open voyages (no EOSP) are highlighted and "
+"appear every month until closed. Times are UTC."
+msgstr ""
+"Ταξίδια ενεργά μέσα στον μήνα. Τα ανοιχτά ταξίδια (χωρίς EOSP) "
+"επισημαίνονται και εμφανίζονται κάθε μήνα μέχρι να κλείσουν. Οι ώρες είναι "
+"σε UTC."
+
+#: templates/directory/company_month.html:16
+msgid "No voyages in this month."
+msgstr "Δεν υπάρχουν ταξίδια σε αυτόν τον μήνα."
+
+#: templates/directory/company_month.html:24
+msgid "New voyage"
+msgstr "Νέο ταξίδι"
+
+#: templates/directory/company_month.html:38
+msgid "Add voyage"
+msgstr "Προσθήκη ταξιδιού"
+
+#: templates/directory/company_month.html:46
+msgid "Notes for the month"
+msgstr "Σημειώσεις του μήνα"
+
+#: templates/directory/company_month.html:52
+msgid "Delete this note?"
+msgstr "Διαγραφή αυτής της σημείωσης;"
+
+#: templates/directory/company_month.html:55
+msgid "No notes."
+msgstr "Δεν υπάρχουν σημειώσεις."
+
+#: templates/directory/company_month.html:64
+msgid "Add note"
+msgstr "Προσθήκη σημείωσης"
+
+#: templates/directory/fleet.html:8
+msgid "Hide inactive companies"
+msgstr "Απόκρυψη ανενεργών εταιρειών"
+
+#: templates/directory/fleet.html:8
+msgid "Show inactive companies"
+msgstr "Εμφάνιση ανενεργών εταιρειών"
+
+#: templates/directory/fleet.html:11 templates/directory/month_all.html:11
+msgid "Company"
+msgstr "Εταιρεία"
+
+#: templates/directory/fleet.html:11
+msgid "Company name"
+msgstr "Επωνυμία"
+
+#: templates/directory/fleet.html:11
+msgid "Active vessels"
+msgstr "Ενεργά πλοία"
+
+#: templates/directory/fleet.html:11 templates/directory/import_preview.html:9
+msgid "Open voyages"
+msgstr "Ανοιχτά ταξίδια"
+
+#: templates/directory/fleet.html:15
+msgid "No companies yet. Import the Excel file or add a company."
+msgstr ""
+"Δεν υπάρχουν ακόμη εταιρείες. Εισαγάγετε το αρχείο Excel ή προσθέστε "
+"εταιρεία."
+
+#: templates/directory/fleet.html:18
+msgid "Total"
+msgstr "Σύνολο"
+
+#: templates/directory/import_preview.html:2
+#: templates/directory/import_preview.html:4
+msgid "Import preview"
+msgstr "Προεπισκόπηση εισαγωγής"
+
+#: templates/directory/import_preview.html:5
+msgid "This exact file was already imported"
+msgstr "Αυτό ακριβώς το αρχείο έχει ήδη εισαχθεί"
+
+#: templates/directory/import_preview.html:5
+msgid "Importing again will not create duplicates."
+msgstr "Η επανάληψη της εισαγωγής δεν θα δημιουργήσει διπλότυπα."
+
+#: templates/directory/import_preview.html:7
+msgid "Company sheets"
+msgstr "Φύλλα εταιρειών"
+
+#: templates/directory/import_preview.html:10
+#: templates/directory/import_preview.html:30
+msgid "Vessel rows without voyage"
+msgstr "Γραμμές πλοίων χωρίς ταξίδι"
+
+#: templates/directory/import_preview.html:11
+msgid "Notes"
+msgstr "Σημειώσεις"
+
+#: templates/directory/import_preview.html:12
+msgid "Rows not imported"
+msgstr "Γραμμές που δεν εισήχθησαν"
+
+#: templates/directory/import_preview.html:17
+msgid "Import now"
+msgstr "Εισαγωγή τώρα"
+
+#: templates/directory/import_preview.html:18
+msgid "Discard"
+msgstr "Απόρριψη"
+
+#: templates/directory/import_preview.html:21
+msgid "Findings"
+msgstr "Ευρήματα"
+
+#: templates/directory/import_preview.html:23
+msgid "Level"
+msgstr "Επίπεδο"
+
+#: templates/directory/import_preview.html:23
+#: templates/directory/import_preview.html:30
+msgid "Sheet"
+msgstr "Φύλλο"
+
+#: templates/directory/import_preview.html:23
+msgid "Row"
+msgstr "Γραμμή"
+
+#: templates/directory/import_preview.html:23
+msgid "Message"
+msgstr "Μήνυμα"
+
+#: templates/directory/import_preview.html:26
+msgid "No findings."
+msgstr "Κανένα εύρημα."
+
+#: templates/directory/import_preview.html:28
+msgid "Sheets"
+msgstr "Φύλλα"
+
+#: templates/directory/import_preview.html:30
+msgid "Company name in sheet"
+msgstr "Επωνυμία στο φύλλο"
+
+#: templates/directory/import_preview.html:30
+msgid "Unlinked notes"
+msgstr "Σημειώσεις χωρίς ταξίδι"
+
+#: templates/directory/import_result.html:2
+#: templates/directory/import_result.html:4
+msgid "Import result"
+msgstr "Αποτέλεσμα εισαγωγής"
+
+#: templates/directory/import_result.html:6
+msgid "Companies created"
+msgstr "Νέες εταιρείες"
+
+#: templates/directory/import_result.html:7
+msgid "Vessels created"
+msgstr "Νέα πλοία"
+
+#: templates/directory/import_result.html:8
+msgid "Voyages created"
+msgstr "Νέα ταξίδια"
+
+#: templates/directory/import_result.html:9
+msgid "Open voyages now closed"
+msgstr "Ανοιχτά ταξίδια που έκλεισαν"
+
+#: templates/directory/import_result.html:10
+msgid "Voyages already present"
+msgstr "Ταξίδια που υπήρχαν ήδη"
+
+#: templates/directory/import_result.html:11
+msgid "Notes created"
+msgstr "Νέες σημειώσεις"
+
+#: templates/directory/import_result.html:13
+msgid "Not changed (different from the application)"
+msgstr "Δεν άλλαξαν (διαφέρουν από την εφαρμογή)"
+
+#: templates/directory/import_result.html:15
+msgid "Open the month"
+msgstr "Άνοιγμα του μήνα"
+
+#: templates/directory/import_upload.html:5
+msgid "Import the Excel Operation Directory"
+msgstr "Εισαγωγή του Excel Operation Directory"
+
+#: templates/directory/import_upload.html:6
+msgid ""
+"The file is checked first and nothing is saved until you confirm. Importing "
+"the same file twice creates nothing new; a later month's file closes voyages"
+" that were open."
+msgstr ""
+"Το αρχείο ελέγχεται πρώτα και τίποτα δεν αποθηκεύεται μέχρι να "
+"επιβεβαιώσετε. Η εισαγωγή του ίδιου αρχείου δύο φορές δεν δημιουργεί τίποτα "
+"νέο· το αρχείο επόμενου μήνα κλείνει τα ταξίδια που ήταν ανοιχτά."
+
+#: templates/directory/import_upload.html:14
+msgid "Check file"
+msgstr "Έλεγχος αρχείου"
+
+#: templates/directory/import_upload.html:18
+msgid "Recent imports"
+msgstr "Πρόσφατες εισαγωγές"
+
+#: templates/directory/import_upload.html:21
+msgid "open"
+msgstr "άνοιγμα"
+
+#: templates/directory/import_upload.html:21
+msgid "result"
+msgstr "αποτέλεσμα"
+
+#: templates/directory/import_upload.html:22
+msgid "None yet."
+msgstr "Καμία ακόμη."
+
+#: templates/directory/month_all.html:7
+msgid "Export month to Excel"
+msgstr "Εξαγωγή μήνα σε Excel"
+
+#: templates/directory/month_all.html:12 templates/directory/month_all.html:16
+msgid "All"
+msgstr "Όλες"
+
+#: templates/directory/month_all.html:19
+msgid "Search"
+msgstr "Αναζήτηση"
+
+#: templates/directory/month_all.html:20
+msgid "Vessel, reference, remarks"
+msgstr "Πλοίο, αναφορά, παρατηρήσεις"
+
+#: templates/directory/month_all.html:21
+msgid "Open only"
+msgstr "Μόνο ανοιχτά"
+
+#: templates/directory/month_all.html:22
+msgid "With warnings only"
+msgstr "Μόνο με προειδοποιήσεις"
+
+#: templates/directory/month_all.html:25
+#, python-format
+msgid "%(n)s voyage"
+msgid_plural "%(n)s voyages"
+msgstr[0] "%(n)s ταξίδι"
+msgstr[1] "%(n)s ταξίδια"
+
+#: templates/directory/month_all.html:34
+msgid "No voyages match."
+msgstr "Κανένα ταξίδι δεν ταιριάζει."
+
+#: templates/directory/vessel_detail.html:11
+msgid "Delete this vessel?"
+msgstr "Διαγραφή αυτού του πλοίου;"
+
+#: templates/directory/vessel_detail.html:11
+msgid "Delete"
+msgstr "Διαγραφή"
+
+#: templates/directory/vessel_detail.html:18
+msgid "No voyages."
+msgstr "Δεν υπάρχουν ταξίδια."
+
+#: templates/directory/vessel_detail.html:20
+msgid "Monthly notes"
+msgstr "Σημειώσεις μήνα"
 
 #: templates/registration/login.html:2 templates/registration/login.html:5
 #: templates/registration/login.html:13
@@ -170,6 +853,8 @@ msgid ""
 "Scan the QR code with an authenticator app (Microsoft Authenticator, Google "
 "Authenticator) and enter the 6-digit code."
 msgstr ""
+"Σαρώστε τον κωδικό QR με μια εφαρμογή ελέγχου ταυτότητας (Microsoft "
+"Authenticator, Google Authenticator) και πληκτρολογήστε τον 6ψήφιο κωδικό."
 
 #: templates/registration/mfa_setup.html:10
 msgid "Confirm"
