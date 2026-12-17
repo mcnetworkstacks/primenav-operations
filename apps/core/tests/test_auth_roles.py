@@ -88,7 +88,7 @@ def test_open_redirect_blocked(client):
 
 
 @override_settings(PRIMENAV_REQUIRE_MFA=False)
-@pytest.mark.parametrize("role,status", [(roles.ADMIN, 200), (roles.OPERATIONS, 403), (roles.ACCOUNTING, 403)])
+@pytest.mark.parametrize("role,status", [(roles.ADMIN, 200), (roles.USER, 403), (roles.ACCOUNTING, 403)])
 def test_audit_log_page_by_role(client, role, status):
     make_user("erin", role)
     client.login(username="erin", password=PASSWORD)
@@ -114,3 +114,17 @@ def test_logout_requires_post(client):
     make_user()
     client.login(username="dana", password=PASSWORD)
     assert client.get("/accounts/logout/").status_code == 405
+
+
+def test_old_operations_group_renamed_to_user_keeping_members():
+    from apps.core.permissions_sync import sync_roles
+
+    user_group = Group.objects.get(name=roles.USER)
+    user_group.name = "OPERATIONS"
+    user_group.save()
+    u = make_user("ops")
+    u.groups.add(user_group)
+    sync_roles()
+    assert not Group.objects.filter(name="OPERATIONS").exists()
+    assert u.groups.filter(name=roles.USER).exists()
+    assert u.has_perm("directory.change_voyage")

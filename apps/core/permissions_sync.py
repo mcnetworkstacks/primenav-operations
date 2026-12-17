@@ -1,6 +1,6 @@
 from django.contrib.auth.models import Group, Permission
 
-from .roles import ROLE_PERMISSIONS
+from .roles import RENAMED_ROLES, ROLE_PERMISSIONS
 
 
 def sync_roles():
@@ -10,6 +10,9 @@ def sync_roles():
     after each app's migration, so the last run assigns everything. A test checks that
     every configured permission exists.
     """
+    for old, new in RENAMED_ROLES.items():
+        if not Group.objects.filter(name=new).exists():
+            Group.objects.filter(name=old).update(name=new)
     for role, perms in ROLE_PERMISSIONS.items():
         group, _ = Group.objects.get_or_create(name=role)
         wanted = []

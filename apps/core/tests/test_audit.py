@@ -37,7 +37,7 @@ def test_unchanged_save_is_not_logged():
 
 def test_group_membership_change_is_audited():
     u = User.objects.create_user("carol")
-    g = Group.objects.get(name="OPERATIONS")
+    g = Group.objects.get(name="USER")
     u.groups.add(g)
     row = AuditLog.objects.filter(action="m2m_add", entity="auth.user", entity_id=str(u.pk)).get()
     assert row.after == {"relation": "auth.group", "ids": [g.pk]}

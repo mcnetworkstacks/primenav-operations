@@ -11,7 +11,7 @@ Web application that replaces the Excel "Operation Directory" of Prime Navigatio
 | 3 | All-companies view, fleet, vessel page, validations | Done |
 | 4 | Excel import (current workbook layouts) and Excel export | Done |
 | 5 | Trial import of the November 2026 workbook | Done (locally, data not in the repository) |
-| 6 | Installation runbook and backups (`docs/OPERATIONS.md`, `docker/backup.sh`) | Done; installation waits for the hosting decision |
+| 6 | Installation runbook and backups (`docs/DEPLOYMENT.md`, `docker/backup.sh`) | Done; target: NetworkStacks cloud VM |
 
 ## What the application does (Phase 1)
 
@@ -31,7 +31,7 @@ Django 5.2 LTS · PostgreSQL 16 · HTMX + Bootstrap 5 (vendored, no CDN) · djan
 ## Security features in Step 1
 
 - **Two-step verification** (TOTP, any authenticator app) required for every user after password sign-in (`PRIMENAV_REQUIRE_MFA=True`).
-- **Roles** as Django groups, created automatically on `migrate`: `OPERATIONS` (edit operational data), `ACCOUNTING` (read/export), `ADMIN` (users, audit log). Defined in `apps/core/roles.py`.
+- **Roles** as Django groups, created automatically on `migrate`: `USER` (operations staff: edit operational data, import/export), `ACCOUNTING` (read/export), `ADMIN` (users, audit log). Defined in `apps/core/roles.py`.
 - **Audit log** (`apps/core/audit.py`): every create/update/delete of registered models (users, groups, companies, vessels, services, voyages, notes, imports), group membership changes, sign-in, sign-out, failed sign-in and two-step events, with user, time, IP and request id. Passwords are masked.
   - Append-only: the model refuses updates/deletes and a PostgreSQL trigger blocks `UPDATE`, `DELETE` and `TRUNCATE`.
   - Tamper-evident: each row stores a SHA-256 hash chained to the previous row. Check with `python manage.py verify_audit_chain`.
@@ -64,16 +64,14 @@ Translations: UI strings are written in English in the code; Greek is the defaul
 ## Deployment (Docker Compose)
 
 ```bash
-cp .env.example .env                       # fill in real values
-mkdir -p secrets && openssl rand -base64 32 > secrets/db_password.txt
-# put the same password (URL-encoded) in DATABASE_URL in .env
+./docker/init-env.sh ops.example.gr         # creates .env and secrets/db_password.txt
 docker compose up -d --build
 docker compose exec web python manage.py createsuperuser
 ```
 
 Services: `db` (PostgreSQL 16, volume `pgdata`), `web` (Gunicorn, runs migrations on start), `caddy` (HTTPS on 80/443 for `SITE_ADDRESS`, automatic certificates when the name is public; for an internal name configure Caddy's internal CA or a company certificate).
 
-Full runbook (users and roles, first data load, backups and restore, updates): `docs/OPERATIONS.md`. Daily backups: `docker/backup.sh` from cron.
+Full runbook (users and roles, first data load, backups and restore, updates): `docs/DEPLOYMENT.md`. Daily backups: `docker/backup.sh` from cron.
 
 ## Layout
 
@@ -84,8 +82,8 @@ apps/directory/    companies, vessels, services, voyages, monthly notes, checks,
 templates/         base layout and pages
 static/vendor/     Bootstrap, HTMX (vendored)
 locale/el/         Greek translation
-docker/            entrypoint, Caddyfile, backup script
-docs/OPERATIONS.md installation and operations runbook
+docker/            entrypoint, Caddyfile, init-env and backup scripts
+docs/DEPLOYMENT.md installation on the cloud VM and operations runbook
 docs/design/       Phase 1 plan, architecture, schema, security model
 ```
 

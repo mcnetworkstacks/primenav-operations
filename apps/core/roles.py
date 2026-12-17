@@ -1,7 +1,7 @@
 """Application roles, implemented as Django groups.
 
 Phase 1 roles:
-- OPERATIONS: enters and edits companies, vessels and voyages.
+- USER: operations staff; enters and edits companies, vessels and voyages, imports Excel.
 - ACCOUNTING: reads and exports; cannot edit.
 - ADMIN: manages users and reads the audit trail.
 
@@ -9,11 +9,14 @@ Groups and their permissions are synchronised after every `migrate`.
 Superusers bypass groups and should be limited to NetworkStacks administrators.
 """
 
-OPERATIONS = "OPERATIONS"
+USER = "USER"
 ACCOUNTING = "ACCOUNTING"
 ADMIN = "ADMIN"
 
-ALL_ROLES = (OPERATIONS, ACCOUNTING, ADMIN)
+ALL_ROLES = (USER, ACCOUNTING, ADMIN)
+
+# Earlier group names, renamed in place on the next migrate so members keep their role.
+RENAMED_ROLES = {"OPERATIONS": USER}
 
 # Permissions (app_label.codename) each role gets. Extended in later steps.
 _VIEW = [f"directory.view_{m}" for m in ("company", "service", "vessel", "voyage", "monthlynote")]
@@ -24,7 +27,7 @@ _EDIT = [
 ]
 
 ROLE_PERMISSIONS = {
-    OPERATIONS: [
+    USER: [
         *_VIEW,
         *_EDIT,
         "directory.import_workbook",

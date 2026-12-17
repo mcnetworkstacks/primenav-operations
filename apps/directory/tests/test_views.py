@@ -32,7 +32,7 @@ def test_anonymous_redirected(client, url):
     assert r.status_code == 302 and "/accounts/login/" in r.url
 
 
-@pytest.mark.parametrize("role", [roles.OPERATIONS, roles.ACCOUNTING, roles.ADMIN])
+@pytest.mark.parametrize("role", [roles.USER, roles.ACCOUNTING, roles.ADMIN])
 def test_every_role_can_read(client, role):
     v = voyage()
     login(client, role)
@@ -73,7 +73,7 @@ def _voyage_post(v, **over):
 
 def test_operations_create_edit_delete_voyage_with_audit(client):
     v = vessel()
-    login(client, roles.OPERATIONS)
+    login(client, roles.USER)
     r = client.post(f"/directory/companies/{v.company_id}/voyages/new/", _voyage_post(v))
     assert r.status_code == 302
     voy = Voyage.objects.get(reference="RM-20260000077")
@@ -99,7 +99,7 @@ def test_operations_create_edit_delete_voyage_with_audit(client):
 
 def test_invalid_voyage_is_rejected_with_400(client):
     v = vessel()
-    login(client, roles.OPERATIONS)
+    login(client, roles.USER)
     r = client.post(
         f"/directory/companies/{v.company_id}/voyages/new/",
         _voyage_post(v, eosp="2026-11-01T00:00"),
@@ -110,7 +110,7 @@ def test_invalid_voyage_is_rejected_with_400(client):
 
 def test_vessel_with_voyages_cannot_be_deleted(client):
     v = voyage()
-    login(client, roles.OPERATIONS)
+    login(client, roles.USER)
     r = client.post(f"/directory/vessels/{v.vessel_id}/delete/")
     assert r.status_code == 302
     assert Vessel.objects.filter(pk=v.vessel_id).exists()
@@ -126,7 +126,7 @@ def test_import_upload_preview_apply(client):
             [("RM", "TEST STAR", "RM-20260000001", "A", "B", dt(2026, 11, 2), None, None, "")],
         )
 
-    login(client, roles.OPERATIONS)
+    login(client, roles.USER)
     upload = SimpleUploadedFile("test.xlsx", workbook_bytes(build).read())
     r = client.post("/directory/import/", {"workbook": upload, "month": "2026-11"})
     assert r.status_code == 302
@@ -146,7 +146,7 @@ def test_import_upload_preview_apply(client):
 
 
 def test_import_rejects_non_excel(client):
-    login(client, roles.OPERATIONS)
+    login(client, roles.USER)
     upload = SimpleUploadedFile("notes.txt", b"hello")
     r = client.post("/directory/import/", {"workbook": upload, "month": "2026-11"})
     assert r.status_code == 200
